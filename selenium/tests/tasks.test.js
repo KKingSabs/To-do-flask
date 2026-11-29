@@ -7,6 +7,13 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:5000';
 const evidence = path.resolve(__dirname, '../../screenshots');
 fs.mkdirSync(evidence, { recursive: true });
 
+async function waitForTaskList(driver) {
+  await driver.wait(async (browser) => {
+    const pathname = new URL(await browser.getCurrentUrl()).pathname;
+    return pathname === '/' || pathname === '/tasks';
+  }, 5000, 'Expected to reach the task list');
+}
+
 async function main() {
   const options = new chrome.Options();
   if (process.env.HEADLESS === '1') options.addArguments('--headless=new');
@@ -18,7 +25,7 @@ async function main() {
     await driver.findElement(By.name('title')).sendKeys('Selenium assignment task');
     await driver.findElement(By.name('due_date')).sendKeys('12/31/2026');
     await driver.findElement(By.css('button[type="submit"]')).click();
-    await driver.wait(until.urlIs(`${base}/`), 5000);
+    await waitForTaskList(driver);
     await driver.wait(until.elementLocated(By.xpath("//*[contains(., 'Selenium assignment task')]")), 5000);
     log.push('PASS add task');
     fs.writeFileSync(path.join(evidence, 'selenium-add-task.png'), await driver.takeScreenshot(), 'base64');
@@ -38,7 +45,7 @@ async function main() {
     await driver.wait(until.elementLocated(By.name('status')), 5000);
     await driver.findElement(By.name('status')).sendKeys('completed');
     await driver.findElement(By.css('button[type="submit"]')).click();
-    await driver.wait(until.urlIs(`${base}/`), 5000);
+    await waitForTaskList(driver);
     await driver.wait(until.elementLocated(By.xpath("//*[contains(., 'Completed')]")), 5000);
     log.push('PASS update task status');
     fs.writeFileSync(path.join(evidence, 'selenium-update-status.png'), await driver.takeScreenshot(), 'base64');

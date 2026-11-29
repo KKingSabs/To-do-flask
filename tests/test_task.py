@@ -6,6 +6,7 @@ import pytest
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app import app
+import app as app_module
 from db import init_db
 
 
@@ -142,3 +143,13 @@ def test_ui_complete_edit_and_delete(client):
     response = client.post("/tasks/1/delete")
     assert response.status_code == 302
     assert client.get("/api/tasks/1").status_code == 404
+
+
+def test_get_task_by_id_returns_500_on_lookup_exception(client, monkeypatch):
+    def fail_lookup(*args, **kwargs):
+        raise RuntimeError("simulated database failure")
+
+    monkeypatch.setattr(app_module, "get_task_by_id", fail_lookup)
+    response = client.get("/api/tasks/1")
+    assert response.status_code == 500
+    assert response.json == {"error": "Internal server error"}

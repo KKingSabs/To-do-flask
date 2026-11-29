@@ -8,14 +8,14 @@ The JMeter plan in `jmeter/performance_test.jmx` targets the local `GET /api/tas
 
 | Virtual users | Average response time | Throughput | Error rate | Result file |
 |---:|---:|---:|---:|---|
-| 5 | 13.86 ms | 12.78 requests/sec | 0.00% (0/50) | `jmeter/results/5-users/results.jtl` |
-| 20 | 13.69 ms | 43.33 requests/sec | 0.00% (0/200) | `jmeter/results/20-users/results.jtl` |
+| 5 | 12.00 ms | 12.73 requests/sec | 0.00% (0/50) | `jmeter/results/5-users/audit-results.jtl` |
+| 20 | 14.10 ms | 43.57 requests/sec | 0.00% (0/200) | `jmeter/results/20-users/audit-results.jtl` |
 
 ## Interpretation and reproduction
 
-The 20-user run produced higher observed throughput while the mean response time was similar in this small local run. These measurements describe the current development server and machine only. They are not a production capacity estimate. Each user ran 10 GET requests; ramp-up was 5 seconds in both profiles.
+The audit rerun at 20 users produced higher observed throughput with a 2.10 ms higher average response time. These measurements describe the current development server and machine only. They are not a production capacity estimate. Each user ran 10 GET requests; ramp-up was 5 seconds in both profiles. The original run files are also retained as `results.jtl` and `report/` in each profile folder; the `audit-results.jtl` and `audit-report/` pair is the final audit measurement.
 
-Both HTML dashboards are under `jmeter/results/5-users/report/` and `jmeter/results/20-users/report/`. JMeter 5.6.3 is installed at `C:\Users\HP 840 G5\apache-jmeter-5.6.3\bin\jmeter.bat`. To reproduce from the project root:
+The final audit HTML dashboards are under `jmeter/results/5-users/audit-report/` and `jmeter/results/20-users/audit-report/`. JMeter 5.6.3 is installed at `C:\Users\HP 840 G5\apache-jmeter-5.6.3\bin\jmeter.bat`. To reproduce from the project root:
 
 ```powershell
 New-Item -ItemType Directory -Force jmeter/results/5-users, jmeter/results/20-users | Out-Null
