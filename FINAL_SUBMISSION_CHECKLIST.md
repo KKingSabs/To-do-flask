@@ -8,8 +8,10 @@
 | Task 4: Selenium JavaScript, navigation/interactions, positive and negative checks, waits, logs/screenshots | COMPLETED | Three browser cases passed; scripts, `screenshots/`, and `selenium/execution.log`. |
 | Task 5: Postman collection, at least four methods/requests, negative case and response assertions | COMPLETED | Newman ran six requests and 12 assertions with zero failures; collection and JSON results saved. |
 | Task 6: JMeter 5 and 20 concurrent users, plan/results/comparison | COMPLETED | Same plan settings; separate JTLs and dashboards; comparison in `documentation/performance_report.md`. |
-| Task 7: GitHub repository, meaningful member contributions, feature branch, pull request, README | NEEDS MY ACTION | Local branch and README exist. Provide an owned GitHub repository URL/access; push and open PR, then record verified contributions from both members. |
+| Task 7: GitHub repository, meaningful member contributions, feature branch, pull request, README | NEEDS MY ACTION | Project materials include a local feature branch, meaningful commits, and README instructions. Publish the branch to the team GitHub repository and open a PR; add the repository link and verifiable member contribution details. |
 | Task 8: Concise final testing summary | COMPLETED | `documentation/final_testing_summary.md` and summary section in the report PDF. |
 | Submission: Final testing report PDF with cases, diagrams, results, screenshots, summary | COMPLETED | `documentation/assignment_report.pdf`, generated from `documentation/assignment_report.html`. |
 | Group member names | COMPLETED | Saboor Khan (24P-3006); Aun Anis (24P-3017), as supplied. |
 | All assignment requirements reviewed against original PDF | COMPLETED | Compared all eight tasks and deliverables against the three-page `SQE_Assignment 3.pdf`. |
+
+

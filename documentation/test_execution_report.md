@@ -39,6 +39,7 @@ Execution status: **Pytest completed**. Python 3.13.17, project virtual environm
 | Python | 3.13.17; `.venv` created; requirements installed |
 | JMeter | Apache JMeter 5.6.3 at `C:\Users\HP 840 G5\apache-jmeter-5.6.3\bin\jmeter.bat`; both profiles completed |
 
-Selenium outcomes are additionally recorded in `selenium/execution.log` with screenshots under `screenshots/`. The final Postman rerun passed 6 requests and 12 assertions with 0 failures; details are in `postman_execution.json`. The final JMeter audit files are named `audit-results.jtl` and `audit-report/` under each user-count folder. The assignment PDF was not present in the supplied attachments, so rubric-specific reconciliation is still pending. The first Selenium rerun waited for `/` exactly and timed out because the app served the valid `/tasks` alias; the test was updated to accept either route and all three cases then passed.
+Selenium outcomes are additionally recorded in `selenium/execution.log` with screenshots under `screenshots/`. The final Postman rerun passed 6 requests and 12 assertions with 0 failures; details are in `postman_execution.json`. The final JMeter audit files are named `audit-results.jtl` and `audit-report/` under each user-count folder. The original assignment PDF was later supplied and all eight tasks were checked against it. The first Selenium rerun waited for `/` exactly and timed out because the app served the valid `/tasks` alias; the test was updated to accept either route and all three cases then passed.
 
 | White-box exception path | Injected lookup failure for GET /api/tasks/1 | HTTP 500 JSON error | HTTP 500 with expected JSON; passed | Pass |
+
