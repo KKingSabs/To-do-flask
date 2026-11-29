@@ -25,6 +25,8 @@ Execution status: **Pytest completed**. Python 3.13.17, project virtual environm
 | Selenium 1 | Add valid task through browser | Task appears in list | PASS; screenshot `screenshots/selenium-add-task.png` | Pass |
 | Selenium 2 | Submit blank title | Browser rejects required title | PASS; browser validation message present; screenshot saved | Pass |
 | Selenium 3 | Edit task status to completed | Completed state shown | PASS; screenshot `screenshots/selenium-update-status.png` | Pass |
+| JMeter 5 users | 50 GET samples | 200 OK; no errors | 50 samples, mean 13.86 ms, 12.78/sec, 0/50 errors | Pass |
+| JMeter 20 users | 200 GET samples | 200 OK; no errors | 200 samples, mean 13.69 ms, 43.33/sec, 0/200 errors | Pass |
 
 ## Environment
 
@@ -35,6 +37,6 @@ Execution status: **Pytest completed**. Python 3.13.17, project virtual environm
 | Java | OpenJDK 17 |
 | Chrome | Found at `C:\Program Files\Google\Chrome\Application\chrome.exe` |
 | Python | 3.13.17; `.venv` created; requirements installed |
-| JMeter | Not checked / not available for execution |
+| JMeter | Apache JMeter 5.6.3 at `C:\Users\HP 840 G5\apache-jmeter-5.6.3\bin\jmeter.bat`; both profiles completed |
 
-Selenium outcomes are additionally recorded in `selenium/execution.log` with screenshots under `screenshots/`. Postman ran 6 requests with 12 assertions and 0 failures; details are in `postman_execution.json`. JMeter produced no measurements because the temporary installation extraction exhausted available disk space. The assignment PDF was not present in the supplied attachments, so rubric-specific reconciliation is also pending.
+Selenium outcomes are additionally recorded in `selenium/execution.log` with screenshots under `screenshots/`. Postman ran 6 requests with 12 assertions and 0 failures; details are in `postman_execution.json`. JMeter results and reports are saved in the respective 5-user and 20-user result folders. The assignment PDF was not present in the supplied attachments, so rubric-specific reconciliation is still pending.

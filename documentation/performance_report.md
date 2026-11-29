@@ -8,15 +8,20 @@ The JMeter plan in `jmeter/performance_test.jmx` targets the local `GET /api/tas
 
 | Virtual users | Average response time | Throughput | Error rate | Result file |
 |---:|---:|---:|---:|---|
-| 5 | Not measured | Not measured | Not measured | Not run |
-| 20 | Not measured | Not measured | Not measured | Not run |
+| 5 | 13.86 ms | 12.78 requests/sec | 0.00% (0/50) | `jmeter/results/5-users/results.jtl` |
+| 20 | 13.69 ms | 43.33 requests/sec | 0.00% (0/200) | `jmeter/results/20-users/results.jtl` |
 
-No performance samples were produced. The official binary archive was downloaded, but extraction exhausted available disk space before JMeter could run. An initial attempt also stopped at report output-directory setup. Do not interpret the empty result directories as zero latency or zero errors. After JMeter is installed and space is available, run from the project root:
+## Interpretation and reproduction
+
+The 20-user run produced higher observed throughput while the mean response time was similar in this small local run. These measurements describe the current development server and machine only. They are not a production capacity estimate. Each user ran 10 GET requests; ramp-up was 5 seconds in both profiles.
+
+Both HTML dashboards are under `jmeter/results/5-users/report/` and `jmeter/results/20-users/report/`. JMeter 5.6.3 is installed at `C:\Users\HP 840 G5\apache-jmeter-5.6.3\bin\jmeter.bat`. To reproduce from the project root:
 
 ```powershell
 New-Item -ItemType Directory -Force jmeter/results/5-users, jmeter/results/20-users | Out-Null
-jmeter -n -t jmeter/performance_test.jmx -Jusers=5 -Jresults=jmeter/results/5-users/results.jtl -e -o jmeter/results/5-users/report
-jmeter -n -t jmeter/performance_test.jmx -Jusers=20 -Jresults=jmeter/results/20-users/results.jtl -e -o jmeter/results/20-users/report
+$jmeter = 'C:\Users\HP 840 G5\apache-jmeter-5.6.3\bin\jmeter.bat'
+& $jmeter -n -t jmeter/performance_test.jmx -Jusers=5 -l jmeter/results/5-users/results.jtl -e -o jmeter/results/5-users/report
+& $jmeter -n -t jmeter/performance_test.jmx -Jusers=20 -l jmeter/results/20-users/results.jtl -e -o jmeter/results/20-users/report
 ```
 
-Retain the generated `.jtl` and HTML reports and enter average response time, throughput, and error rate above.
+The `.jtl` and HTML reports for both profiles are already included in their result folders.

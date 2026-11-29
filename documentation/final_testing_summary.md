@@ -6,5 +6,5 @@ Black-box design covers equivalence partitioning, boundary value analysis, decis
 - **Defects:** Two genuine source defects were fixed and verified: disabled UI actions/missing edit flow, and inconsistent invalid-input handling.
 - **Selenium:** 3 JavaScript cases passed (add, reject blank title, update status); screenshots and log saved.
 - **Postman:** 6 requests and 12 assertions passed, including invalid status; JSON execution report saved.
-- **JMeter:** Reusable 5/20 user plan created. No metrics collected because disk space was insufficient for extraction.
-- **Quality assessment:** Core API and UI behavior passed the executed unit, browser, and API checks. Performance testing and the missing instructor PDF review remain incomplete; do not treat quality as fully validated until these are done.
+- **JMeter:** Both local runs completed with zero errors: 5 users averaged 13.86 ms at 12.78 requests/second; 20 users averaged 13.69 ms at 43.33 requests/second.
+- **Quality assessment:** Core API, UI, browser, API automation, and the two local performance profiles passed their recorded checks. The instructor rubric PDF was not supplied, so rubric-specific reconciliation remains open.

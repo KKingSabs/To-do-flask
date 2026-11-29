@@ -154,7 +154,7 @@ npm ci
 npm test
 ```
 
-With JMeter installed, create the output parent directories and run both profiles as shown in `documentation/performance_report.md`. Performance result files are not included yet because the temporary JMeter installation could not be extracted in the available disk space.
+With JMeter installed, create the output parent directories and run both profiles as shown in `documentation/performance_report.md`. JMeter 5.6.3 was used for this submission; the JTL and HTML reports are included under `jmeter/results/`.
 
 ## GitHub collaboration
 
