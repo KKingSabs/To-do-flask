@@ -62,6 +62,7 @@ logging.basicConfig(
 # TEMPLATE ROUTES
 # ------------------------
 @app.route("/", methods=["GET"])
+@app.route("/tasks", methods=["GET"])
 def tasks_page():
     try:
         tasks = get_all_tasks(app.config["DB_NAME"])

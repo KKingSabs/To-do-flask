@@ -61,7 +61,7 @@ def test_bb_10_end_to_end_api_lifecycle(bb_client):
 def test_bb_11_web_form_and_edit_scenario(bb_client):
     assert bb_client.post("/add-task", data={"title": "Web task", "due_date": "2026-12-31"}).status_code == 302
     assert bb_client.post("/tasks/1/edit", data={"title": "Edited web task", "status": "pending"}).status_code == 302
-    assert b"Edited web task" in bb_client.get("/").data
+    assert b"Edited web task" in bb_client.get("/tasks").data
 
 
 def test_bb_12_missing_id_returns_404(bb_client):

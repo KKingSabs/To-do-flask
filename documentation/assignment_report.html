@@ -41,7 +41,7 @@ figure { font-size:7.5pt; color:#52677f; }
 <p>The selected repository was cloned from the exact requested URL into <b>SQE_Assignment_3</b>. It is a small Flask and SQLite task manager with JSON endpoints and server-rendered pages. The upstream README identified disabled list actions. Those actions are now active, and edit, complete, and delete flows are available through the browser.</p>
 <p>Both the API and forms use a shared validator: a task title must be a string with 1 to 100 characters after trimming; status must be <code>pending</code> or <code>completed</code>. Invalid titles and statuses return HTTP 400. Missing API task IDs return 404.</p>
 <table><thead><tr><th>Area</th><th>Implementation</th></tr></thead><tbody>
-<tr><td>Create/list</td><td>POST and GET /api/tasks; browser add form and task list.</td></tr>
+<tr><td>Create/list</td><td>POST and GET /api/tasks; browser add form and task list at / and /tasks.</td></tr>
 <tr><td>Update/status</td><td>PUT /api/tasks/&lt;id&gt;; browser edit form; Complete action changes status.</td></tr>
 <tr><td>Delete</td><td>DELETE /api/tasks/&lt;id&gt;; browser delete form with confirmation.</td></tr>
 <tr><td>Storage</td><td>SQLite, original schema and data helper structure retained.</td></tr>
@@ -113,8 +113,9 @@ figure { font-size:7.5pt; color:#52677f; }
 <table><thead><tr><th>Defect</th><th>Observed issue</th><th>Fix</th><th>Verification</th></tr></thead><tbody>
 <tr><td>DEF-01</td><td>Complete/Delete actions were disabled; edit flow absent.</td><td>Enabled list forms and added edit route/form.</td><td>Pytest form flow and Selenium status update passed.</td></tr>
 <tr><td>DEF-02</td><td>Invalid status or non-object JSON could become generic 500; title length not enforced.</td><td>Shared title/status validator returns 400 consistently.</td><td>Boundary, invalid status, malformed JSON, and Postman checks passed.</td></tr>
+<tr><td>DEF-03</td><td>Add Task return link opened /tasks, but only / was routed.</td><td>Added /tasks alias for the list page.</td><td>BB-11 verifies edited task through /tasks.</td></tr>
 </tbody></table>
-<p><b>Pytest:</b> 27 passed in 1.21 seconds in the final run. This includes five upstream tests, added API validation/UI tests, and all documented black-box cases.</p>
+<p><b>Pytest:</b> 27 passed in 1.40 seconds in the final run. This includes five upstream tests, added API validation/UI tests, and all documented black-box cases.</p>
 
 <h2>5. Selenium WebDriver (JavaScript)</h2>
 <p>Using Node.js, Selenium WebDriver, Chrome, explicit waits, and Selenium Manager. Three browser tests passed: add a task, reject an empty title, and update a task status. The log is in <code>selenium/execution.log</code>.</p>

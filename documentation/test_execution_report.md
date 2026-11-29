@@ -7,7 +7,7 @@ Execution status: **Pytest completed**. Python 3.13.17, project virtual environm
 | Case IDs | Input / test data | Expected result | Actual result | Pass/Fail |
 |---|---|---|---|---|
 | BB-01–BB-14 | See `black_box_testing.md` | As stated per case | All black-box assertions passed within the full Pytest run | Pass |
-| Existing + added pytest suite | API CRUD, validation, and UI actions | All assertions pass | `27 passed in 1.21s` (`python -m pytest -q`, final run) | Pass |
+| Existing + added pytest suite | API CRUD, validation, and UI actions | All assertions pass | `27 passed in 1.40s` (`python -m pytest -q`, final run) | Pass |
 | BB-01 | Valid title `Review`, pending | 201 and task listed | Created and listed; assertion passed | Pass |
 | BB-02 | Whitespace-only title | 400; no row | 400; list remained empty | Pass |
 | BB-03 | Title length 1 | 201 | 201 | Pass |
