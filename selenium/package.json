@@ -1,0 +1,8 @@
+{
+  "name": "sqe-assignment-3-selenium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JavaScript Selenium tests for the attributed Flask task app",
+  "scripts": {"test": "node tests/tasks.test.js"},
+  "dependencies": {"selenium-webdriver": "^4.27.0"}
+}

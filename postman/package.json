@@ -1,0 +1,6 @@
+{
+  "name": "sqe-assignment-3-postman",
+  "private": true,
+  "scripts": {"test": "newman run collection.json --reporters cli,json --reporter-json-export ../documentation/postman_execution.json"},
+  "devDependencies": {"newman": "^6.2.3"}
+}

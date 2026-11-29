@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SE3002 Software Quality Engineering - Assignment 3</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 17mm; }
+body { font: 9.2pt Arial, sans-serif; line-height: 1.38; color: #1e293b; }
+h1 { font-size: 23pt; color: #12345a; margin: 0 0 8pt; }
+h2 { font-size: 15pt; color: #12345a; border-bottom: 1px solid #aac0d8; padding-bottom: 4pt; margin: 20pt 0 8pt; }
+h3 { font-size: 11pt; color: #24527a; margin: 12pt 0 5pt; }
+p { margin: 5pt 0; }
+.cover { height: 235mm; display:flex; flex-direction:column; justify-content:center; page-break-after:always; }
+.sub { color:#52677f; font-size:13pt; }
+.box { background:#edf4fb; border-left:4px solid #3075aa; padding:8pt 10pt; margin:9pt 0; }
+table { width:100%; border-collapse:collapse; margin:7pt 0 12pt; font-size:8pt; page-break-inside:auto; }
+thead { display:table-header-group; } tr { page-break-inside:avoid; }
+th { background:#164e79; color:#fff; text-align:left; padding:5pt; }
+td { border:1px solid #c6d1dc; padding:4pt; vertical-align:top; }
+pre, code { font-family:Consolas,monospace; font-size:8pt; }
+pre { white-space:pre-wrap; background:#f3f6f9; padding:7pt; border:1px solid #d6e0e8; }
+.diagram { border:1px solid #b6c7d5; background:#f7fafc; padding:8pt; margin:8pt 0; text-align:center; }
+.flow { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4pt; }
+.node { border:1px solid #36749e; background:#e9f3fb; padding:5pt 7pt; border-radius:4pt; }
+.arrow { color:#36627f; font-weight:bold; }
+.screens { display:flex; gap:8pt; }
+.screens figure { width:32%; margin:5pt 0; }
+.screens img { width:100%; border:1px solid #b8c4cd; }
+figure { font-size:7.5pt; color:#52677f; }
+.small { font-size:8pt; color:#52677f; }
+.page { page-break-before:always; }
+</style></head><body>
+<section class="cover">
+<div class="sub">SE3002 Software Quality Engineering</div>
+<h1>Assignment 3<br>Testing and Quality Report</h1>
+<p class="sub">Task Management Application - Flask, SQLite, Selenium, Postman, JMeter</p>
+<div class="box"><b>Project attribution:</b> This assignment extends the open-source project <a href="https://github.com/YugG03/todo-flask-app">YugG03/todo-flask-app</a>. The original project and its authorship are credited to the upstream repository. No claim of original authorship is made.</div>
+<p><b>Student:</b> [Student name] &nbsp;&nbsp; <b>Group:</b> [Group member names]</p>
+<p><b>Prepared:</b> 29 November 2026</p>
+<p class="small">This report contains executed results where available. Performance measurements and review against the instructor PDF remain pending because the source PDF was not supplied and the temporary JMeter installation exhausted available disk space.</p>
+</section>
+
+<h2>1. Project and application</h2>
+<p>The selected repository was cloned from the exact requested URL into <b>SQE_Assignment_3</b>. It is a small Flask and SQLite task manager with JSON endpoints and server-rendered pages. The upstream README identified disabled list actions. Those actions are now active, and edit, complete, and delete flows are available through the browser.</p>
+<p>Both the API and forms use a shared validator: a task title must be a string with 1 to 100 characters after trimming; status must be <code>pending</code> or <code>completed</code>. Invalid titles and statuses return HTTP 400. Missing API task IDs return 404.</p>
+<table><thead><tr><th>Area</th><th>Implementation</th></tr></thead><tbody>
+<tr><td>Create/list</td><td>POST and GET /api/tasks; browser add form and task list.</td></tr>
+<tr><td>Update/status</td><td>PUT /api/tasks/&lt;id&gt;; browser edit form; Complete action changes status.</td></tr>
+<tr><td>Delete</td><td>DELETE /api/tasks/&lt;id&gt;; browser delete form with confirmation.</td></tr>
+<tr><td>Storage</td><td>SQLite, original schema and data helper structure retained.</td></tr>
+</tbody></table>
+
+<h2>2. Black-box testing</h2>
+<p>Six techniques are used: equivalence partitioning, boundary value analysis, decision table testing, state transition testing, scenario-based testing, and error guessing. The 14 case IDs below were exercised in the full Pytest run; all passed.</p>
+<h3>Equivalence classes</h3>
+<table><thead><tr><th>Field</th><th>Class</th><th>Example</th><th>Expected</th></tr></thead><tbody>
+<tr><td>Title</td><td>Valid, 1-100 chars after trim</td><td>A, Review</td><td>Accepted</td></tr><tr><td>Title</td><td>Empty or whitespace</td><td>" "</td><td>400</td></tr><tr><td>Title</td><td>Too long</td><td>101 characters</td><td>400</td></tr><tr><td>Status</td><td>Valid</td><td>pending, completed</td><td>Accepted</td></tr><tr><td>Status</td><td>Invalid or wrong type</td><td>blocked, []</td><td>400</td></tr><tr><td>Task ID</td><td>Missing</td><td>9999</td><td>404</td></tr>
+</tbody></table>
+<h3>Boundary values and decision table</h3>
+<table><thead><tr><th>Title length</th><th>Expected</th><th>Rule</th></tr></thead><tbody><tr><td>0</td><td>Reject</td><td>Lower invalid boundary</td></tr><tr><td>1</td><td>Accept</td><td>Lower valid boundary</td></tr><tr><td>100</td><td>Accept</td><td>Upper valid boundary</td></tr><tr><td>101</td><td>Reject</td><td>Upper invalid boundary</td></tr></tbody></table>
+<table><thead><tr><th>JSON object?</th><th>Title valid?</th><th>Status valid?</th><th>Decision</th></tr></thead><tbody><tr><td>No</td><td>-</td><td>-</td><td>400 object error</td></tr><tr><td>Yes</td><td>No</td><td>-</td><td>400 title error</td></tr><tr><td>Yes</td><td>Yes</td><td>No</td><td>400 status error</td></tr><tr><td>Yes</td><td>Yes</td><td>Yes</td><td>Continue / success</td></tr></tbody></table>
+<h3>State transition diagram</h3>
+<div class="diagram"><div class="flow"><span class="node">New task</span><span class="arrow">-- create valid --&gt;</span><span class="node">Pending</span><span class="arrow">-- complete --&gt;</span><span class="node">Completed</span></div><p class="small">Pending can return from Completed using status update. Delete from either state ends the task.</p><div class="flow"><span class="node">Completed</span><span class="arrow">-- set pending --&gt;</span><span class="node">Pending</span><span class="arrow">-- delete --&gt;</span><span class="node">Removed</span></div></div>
+<h3>Test cases and execution</h3>
+<table><thead><tr><th>ID / technique</th><th>Precondition</th><th>Input data</th><th>Execution steps</th><th>Expected / actual / result</th><th>Justification</th></tr></thead><tbody>
+<tr><td>BB-01<br>Equivalence</td><td>Isolated empty DB</td><td>Title Review, pending</td><td>POST task; GET list</td><td>Expected 201 and listed. Actual created and listed. Pass.</td><td>Valid title/status classes</td></tr>
+<tr><td>BB-02<br>Equivalence</td><td>Isolated empty DB</td><td>Whitespace title</td><td>POST; GET list</td><td>Expected 400 and no row. Actual 400 and list empty. Pass.</td><td>Invalid title partition</td></tr>
+<tr><td>BB-03<br>Boundary</td><td>Isolated empty DB</td><td>Title length 1</td><td>POST JSON</td><td>Expected 201. Actual 201. Pass.</td><td>Lower accepted boundary</td></tr>
+<tr><td>BB-04<br>Boundary</td><td>Isolated empty DB</td><td>Title length 100</td><td>POST JSON</td><td>Expected 201. Actual 201. Pass.</td><td>Upper accepted boundary</td></tr>
+<tr><td>BB-05<br>Boundary</td><td>Isolated empty DB</td><td>Title length 101</td><td>POST; inspect list</td><td>Expected 400 and no row. Actual 400. Pass.</td><td>Just outside upper boundary</td></tr>
+<tr><td>BB-06<br>Decision table</td><td>Isolated empty DB</td><td>Valid title; status blocked</td><td>POST JSON</td><td>Expected 400. Actual 400. Pass.</td><td>Invalid status rule</td></tr>
+<tr><td>BB-07<br>Decision table</td><td>Existing pending task 1</td><td>Title Updated; completed</td><td>PUT; GET id 1</td><td>Expected 200 and values persist. Actual 200; updated title confirmed. Pass.</td><td>Valid update rule</td></tr>
+<tr><td>BB-08<br>State transition</td><td>Existing pending task</td><td>Status completed</td><td>PUT; GET task</td><td>Expected completed. Actual completed. Pass.</td><td>Legal completion transition</td></tr>
+<tr><td>BB-09<br>State transition</td><td>Existing completed task</td><td>Status pending</td><td>PUT; GET task</td><td>Expected pending. Actual pending. Pass.</td><td>Legal reverse transition</td></tr>
+<tr><td>BB-10<br>Scenario</td><td>Isolated empty DB</td><td>Submit assignment</td><td>POST, edit title, complete, delete, GET</td><td>Expected each succeeds; final 404. Actual all lifecycle assertions passed. Pass.</td><td>End-to-end API workflow</td></tr>
+<tr><td>BB-11<br>Scenario</td><td>Flask test client; isolated DB</td><td>Web task; due date 2026-12-31</td><td>POST form, edit route, GET list</td><td>Expected redirects and edited title. Actual 302 responses; title rendered. Pass.</td><td>Browser form workflow</td></tr>
+<tr><td>BB-12<br>Error guessing</td><td>ID 9999 absent</td><td>GET, PUT, DELETE id 9999</td><td>Call all three methods</td><td>Expected 404 each. Actual 404 each. Pass.</td><td>Invalid identifier edge</td></tr>
+<tr><td>BB-13<br>Error guessing</td><td>Isolated empty DB</td><td>JSON array []</td><td>POST JSON</td><td>Expected 400 with error. Actual 400 with error field. Pass.</td><td>Wrong payload type</td></tr>
+<tr><td>BB-14<br>Error guessing</td><td>Existing task 1</td><td>Delete same task twice</td><td>DELETE twice</td><td>Expected 200 then 404. Actual 200 then 404. Pass.</td><td>Repeated operation</td></tr>
+</tbody></table>
+<h2>3. White-box testing</h2>
+<p><b>Function:</b> <code>validate_task_data(data, existing=None)</code> in <code>app.py</code>. It contains three decisions: JSON/form input type, title validity, and status validity.</p>
+<pre>def validate_task_data(data, existing=None):
+    """Validate task fields for both the form and JSON API."""
+    if not isinstance(data, dict):
+        return None, "A task object is required"
+
+    title = data.get("title", existing["title"] if existing else None)
+    if not isinstance(title, str) or not 1 &lt;= len(title.strip()) &lt;= 100:
+        return None, "Title must contain 1 to 100 characters"
+
+    status = data.get("status", existing["status"] if existing else "pending")
+    if not isinstance(status, str) or status not in VALID_STATUSES:
+        return None, "Status must be 'pending' or 'completed'"
+
+    values = {
+        "title": title.strip(),
+        "description": data.get("description", existing["description"] if existing else ""),
+        "due_date": data.get("due_date", existing["due_date"] if existing else ""),
+        "status": status,
+    }
+    return values, None</pre>
+<div class="diagram"><b>Control flow graph</b>
+<div class="flow"><span class="node">Start</span><span class="arrow">-&gt;</span><span class="node">D1: object?</span><span class="arrow">Yes down</span></div>
+<div class="flow"><span class="node">No -&gt; Return object error</span></div>
+<div class="flow"><span class="node">Read title</span><span class="arrow">-&gt;</span><span class="node">D2: title valid?</span><span class="arrow">Yes down</span></div>
+<div class="flow"><span class="node">No -&gt; Return title error</span></div>
+<div class="flow"><span class="node">Read status</span><span class="arrow">-&gt;</span><span class="node">D3: status valid?</span><span class="arrow">Yes down</span></div>
+<div class="flow"><span class="node">No -&gt; Return status error</span></div>
+<div class="flow"><span class="node">Build normalized values</span><span class="arrow">-&gt;</span><span class="node">Return success</span></div>
+<p class="small">Each error return reaches the common end node. The Yes branches continue to the next validation step.</p></div>
+<p><b>Cyclomatic complexity:</b> Decisions + 1 = 3 + 1 = 4. For the CFG with N=12 nodes, E=14 edges, P=1 connected component: E - N + 2P = 14 - 12 + 2 = 4.</p>
+<table><thead><tr><th>Path</th><th>Branch sequence / input</th><th>Expected</th></tr></thead><tbody><tr><td>P1</td><td>D1 no; input []</td><td>Object error</td></tr><tr><td>P2</td><td>D1 yes, D2 invalid; title whitespace</td><td>Title error</td></tr><tr><td>P3</td><td>D1 yes, D2 valid, D3 invalid; status blocked</td><td>Status error</td></tr><tr><td>P4</td><td>All decisions valid; title Task, pending</td><td>Normalized values</td></tr></tbody></table>
+
+<h2 class="page">4. Defects and execution evidence</h2>
+<table><thead><tr><th>Defect</th><th>Observed issue</th><th>Fix</th><th>Verification</th></tr></thead><tbody>
+<tr><td>DEF-01</td><td>Complete/Delete actions were disabled; edit flow absent.</td><td>Enabled list forms and added edit route/form.</td><td>Pytest form flow and Selenium status update passed.</td></tr>
+<tr><td>DEF-02</td><td>Invalid status or non-object JSON could become generic 500; title length not enforced.</td><td>Shared title/status validator returns 400 consistently.</td><td>Boundary, invalid status, malformed JSON, and Postman checks passed.</td></tr>
+</tbody></table>
+<p><b>Pytest:</b> 27 passed in 1.21 seconds in the final run. This includes five upstream tests, added API validation/UI tests, and all documented black-box cases.</p>
+
+<h2>5. Selenium WebDriver (JavaScript)</h2>
+<p>Using Node.js, Selenium WebDriver, Chrome, explicit waits, and Selenium Manager. Three browser tests passed: add a task, reject an empty title, and update a task status. The log is in <code>selenium/execution.log</code>.</p>
+<div class="screens"><figure><img src="../screenshots/selenium-add-task.png"><figcaption>Added task appears in task list.</figcaption></figure><figure><img src="../screenshots/selenium-empty-title.png"><figcaption>Empty required title is rejected by browser validation.</figcaption></figure><figure><img src="../screenshots/selenium-update-status.png"><figcaption>Task status changed to Completed.</figcaption></figure></div>
+
+<h2>6. Postman API testing</h2>
+<p>Import <code>postman/collection.json</code> and set <code>baseUrl</code> to the local server. Newman executed six requests and 12 assertions with zero failures: GET tasks, POST valid task, GET to discover its ID, POST invalid status, PUT completed, and DELETE. The execution JSON is <code>documentation/postman_execution.json</code>.</p>
+<table><thead><tr><th>Method</th><th>Case</th><th>Expected / actual</th></tr></thead><tbody><tr><td>GET</td><td>List tasks</td><td>200 array - pass</td></tr><tr><td>POST</td><td>Valid task</td><td>201 message - pass</td></tr><tr><td>GET</td><td>Find created ID</td><td>200 and created task - pass</td></tr><tr><td>POST</td><td>Invalid status</td><td>400 error - pass</td></tr><tr><td>PUT</td><td>Complete task</td><td>200 message - pass</td></tr><tr><td>DELETE</td><td>Remove task</td><td>200 message - pass</td></tr></tbody></table>
+
+<h2>7. JMeter performance testing</h2>
+<p>The reusable JMX plan targets only local <code>GET /api/tasks</code> and accepts 5 or 20 virtual users through <code>-Jusers</code>. Average response time, throughput, and error rate are <b>not measured</b>. The official JMeter archive could not be extracted because available disk space was exhausted. No JTL file or HTML result report was generated; no performance result is fabricated.</p>
+
+<h2 class="page">8. Git collaboration and final summary</h2>
+<p>The original Git repository was cloned, attribution retained, and a local feature branch/commit is prepared for the assignment changes. No changes are pushed to the original author's repository. Group names are placeholders. Create an independently owned GitHub repository and PR after providing its URL and authentication.</p>
+<table><thead><tr><th>Component</th><th>Status</th></tr></thead><tbody><tr><td>Application and validation</td><td>Implemented; 27 Pytest checks passed.</td></tr><tr><td>Browser automation</td><td>3 of 3 passed with screenshots.</td></tr><tr><td>Postman</td><td>12 of 12 assertions passed.</td></tr><tr><td>JMeter</td><td>Plan prepared; execution blocked by disk space.</td></tr><tr><td>Instructor rubric PDF</td><td>Not supplied in attachments; review pending.</td></tr></tbody></table>
+<p class="box"><b>Overall quality:</b> Core API, form, validation, and browser paths passed the executed checks. Performance behavior remains unverified. Review the missing assignment PDF and complete JMeter measurements before final academic submission.</p>
+<p class="small">Environment observed: Python 3.13.17, Node.js v26.13.1, Java 17, Chrome installed. Repository source attribution: YugG03/todo-flask-app.</p>
+</body></html>

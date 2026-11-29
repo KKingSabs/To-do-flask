@@ -1,0 +1,3 @@
+PASS add task
+PASS reject empty title (HTML required validation)
+PASS update task status
