@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Edit Task</title></head>
+<body>
+  <main>
+    <h1>Edit Task</h1>
+    <form method="post">
+      <label>Title <input name="title" maxlength="100" required value="{{ task.title }}"></label>
+      <label>Description <textarea name="description">{{ task.description }}</textarea></label>
+      <label>Due Date <input type="date" name="due_date" value="{{ task.due_date }}"></label>
+      <label>Status <select name="status">
+        <option value="pending" {% if task.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="completed" {% if task.status == 'completed' %}selected{% endif %}>Completed</option>
+      </select></label>
+      <button type="submit">Save Changes</button>
+    </form>
+    <a href="/">Cancel</a>
+  </main>
+</body>
+</html>

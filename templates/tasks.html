@@ -145,17 +145,18 @@
                 {% endif %}
             </td>
             <td class="actions">
+                <a class="btn" href="/tasks/{{ task.id }}/edit">Edit</a>
                 {% if task.status != "completed" %}
-                <form method="post" action="/api/tasks/{{ task.id }}?_method=PUT">
-                    <button class="btn btn-complete" disabled>
-                        Complete
-                    </button>
+                <form method="post" action="/tasks/{{ task.id }}/edit">
+                    <input type="hidden" name="title" value="{{ task.title }}">
+                    <input type="hidden" name="description" value="{{ task.description }}">
+                    <input type="hidden" name="due_date" value="{{ task.due_date }}">
+                    <input type="hidden" name="status" value="completed">
+                    <button class="btn btn-complete">Complete</button>
                 </form>
                 {% endif %}
-                <form method="post" action="/api/tasks/{{ task.id }}?_method=DELETE">
-                    <button class="btn btn-delete" disabled>
-                        Delete
-                    </button>
+                <form method="post" action="/tasks/{{ task.id }}/delete" onsubmit="return confirm('Delete this task?')">
+                    <button class="btn btn-delete">Delete</button>
                 </form>
             </td>
         </tr>

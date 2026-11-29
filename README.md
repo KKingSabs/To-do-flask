@@ -1,5 +1,7 @@
 # To-Do List Application (Flask + SQLite)
 
+This assignment extends the open-source project [YugG03/todo-flask-app](https://github.com/YugG03/todo-flask-app). Original authorship and project structure are attributed to the upstream repository; assignment testing and changes are documented here. This repository has not been pushed to the upstream author's GitHub.
+
 Lightweight To-Do web application built with Python and Flask. It demonstrates simple CRUD APIs backed by SQLite (no ORM), server-rendered templates, basic logging/error handling, and automated tests using pytest.
 
 ## Key features
@@ -116,7 +118,47 @@ curl -s -X POST http://127.0.0.1:5000/api/tasks \\
 - `/tasks` — server-rendered listing page using `templates/tasks.html` (shows count, status badges, and actions).
 - `/add-task` — simple form to add tasks (`templates/add_task.html`).
 
-Note: The UI includes disabled action buttons (Complete/Delete) because the example uses API endpoints; you can wire the UI to call the API (via forms or JavaScript) if you want active buttons.
+The UI supports adding, editing, completing, and deleting tasks. Task titles are trimmed and must contain 1–100 characters. Status must be `pending` or `completed`.
+
+## Assignment artifacts
+
+- `documentation/` contains black-box, white-box, execution, defect, and performance reports.
+- `selenium/` contains JavaScript Selenium WebDriver tests.
+- `postman/collection.json` is an importable API collection.
+- `jmeter/performance_test.jmx` tests the local GET API with configurable virtual users.
+- `FINAL_SUBMISSION_CHECKLIST.md` tracks remaining evidence and submission steps.
+
+## Run assignment checks
+
+PowerShell, from the project directory:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pytest -q
+```
+
+Start the local server with `python app.py`, then in another terminal:
+
+```powershell
+cd selenium
+npm ci
+npm test
+cd ..
+```
+
+Import `postman/collection.json` in Postman, or run the reproducible Newman suite:
+
+```powershell
+cd postman
+npm ci
+npm test
+```
+
+With JMeter installed, create the output parent directories and run both profiles as shown in `documentation/performance_report.md`. Performance result files are not included yet because the temporary JMeter installation could not be extracted in the available disk space.
+
+## GitHub collaboration
+
+The assignment changes are kept on a local feature branch with commits. Push only to a new repository owned by the group; do not push to the upstream author's repository. Create a pull request from the feature branch after the group creates its repository and configures authentication. The upstream project remains credited above.
 
 ## Database schema
 

@@ -20,6 +20,30 @@ app = Flask(__name__)
 
 app.config["DB_NAME"] = "tasks.db"
 
+VALID_STATUSES = {"pending", "completed"}
+
+
+def validate_task_data(data, existing=None):
+    """Validate task fields for both the form and JSON API."""
+    if not isinstance(data, dict):
+        return None, "A task object is required"
+
+    title = data.get("title", existing["title"] if existing else None)
+    if not isinstance(title, str) or not 1 <= len(title.strip()) <= 100:
+        return None, "Title must contain 1 to 100 characters"
+
+    status = data.get("status", existing["status"] if existing else "pending")
+    if not isinstance(status, str) or status not in VALID_STATUSES:
+        return None, "Status must be 'pending' or 'completed'"
+
+    values = {
+        "title": title.strip(),
+        "description": data.get("description", existing["description"] if existing else ""),
+        "due_date": data.get("due_date", existing["due_date"] if existing else ""),
+        "status": status,
+    }
+    return values, None
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s",
@@ -51,19 +75,12 @@ def tasks_page():
 def add_task_page():
     if request.method == "POST":
         try:
-            title = request.form.get("title")
-            description = request.form.get("description", "")
-            due_date = request.form.get("due_date")
-            status = request.form.get("status", "pending")
-
-            if not title or not due_date:
-                return "Title and Due Date are required", 400
+            values, error = validate_task_data(request.form.to_dict())
+            if error:
+                return error, 400
 
             create_task(
-                title,
-                description,
-                due_date,
-                status,
+                values["title"], values["description"], values["due_date"], values["status"],
                 app.config["DB_NAME"],
             )
 
@@ -84,21 +101,12 @@ def add_task_page():
 def create_task_api():
     if request.method == "POST":
         try:
-            data = request.get_json()
-
-            title = data.get("title")
-            description = data.get("description", "")
-            due_date = data.get("due_date")
-            status = data.get("status", "pending")
-
-            if not title or not due_date:
-                return jsonify({"error": "Title and due_date are required"}), 400
+            values, error = validate_task_data(request.get_json(silent=True))
+            if error:
+                return jsonify({"error": error}), 400
 
             create_task(
-                title,
-                description,
-                due_date,
-                status,
+                values["title"], values["description"], values["due_date"], values["status"],
                 app.config["DB_NAME"],
             )
 
@@ -141,19 +149,13 @@ def update_task_api(task_id):
         if not task:
             return jsonify({"error": "Task not found"}), 404
 
-        data = request.get_json()
-
-        title = data.get("title", task["title"])
-        description = data.get("description", task["description"])
-        due_date = data.get("due_date", task["due_date"])
-        status = data.get("status", task["status"])
+        values, error = validate_task_data(request.get_json(silent=True), task)
+        if error:
+            return jsonify({"error": error}), 400
 
         update_task(
             task_id,
-            title,
-            description,
-            due_date,
-            status,
+            values["title"], values["description"], values["due_date"], values["status"],
             app.config["DB_NAME"],
         )
 
@@ -180,6 +182,28 @@ def delete_task_api(task_id):
     except Exception as e:
         logging.error(f"Error deleting task {task_id}: {e}")
         return jsonify({"error": "Internal server error"}), 500
+
+
+@app.route("/tasks/<int:task_id>/edit", methods=["GET", "POST"])
+def edit_task_page(task_id):
+    task = get_task_by_id(task_id, app.config["DB_NAME"])
+    if not task:
+        return "Task not found", 404
+    if request.method == "POST":
+        values, error = validate_task_data(request.form.to_dict(), task)
+        if error:
+            return error, 400
+        update_task(task_id, values["title"], values["description"], values["due_date"], values["status"], app.config["DB_NAME"])
+        return redirect(url_for("tasks_page"))
+    return render_template("edit_task.html", task=task)
+
+
+@app.route("/tasks/<int:task_id>/delete", methods=["POST"])
+def delete_task_page(task_id):
+    if not get_task_by_id(task_id, app.config["DB_NAME"]):
+        return "Task not found", 404
+    delete_task(task_id, app.config["DB_NAME"])
+    return redirect(url_for("tasks_page"))
 
 
 # ------------------------

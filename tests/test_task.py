@@ -105,3 +105,40 @@ def test_delete_task(client):
 
     assert response.status_code == 200
     assert response.json["message"] == "Task deleted"
+
+
+@pytest.mark.parametrize("title", ["", "   ", "x" * 101])
+def test_create_rejects_invalid_title(client, title):
+    response = client.post("/api/tasks", json={"title": title})
+    assert response.status_code == 400
+    assert "error" in response.json
+    assert client.get("/api/tasks").json == []
+
+
+@pytest.mark.parametrize("title", ["x", "x" * 100])
+def test_create_accepts_title_boundaries(client, title):
+    response = client.post("/api/tasks", json={"title": title})
+    assert response.status_code == 201
+
+
+def test_create_rejects_invalid_status_and_non_object(client):
+    for payload in ({"title": "Task", "status": "blocked"}, []):
+        response = client.post("/api/tasks", json=payload)
+        assert response.status_code == 400
+        assert "error" in response.json
+
+
+def test_update_rejects_invalid_status(client):
+    client.post("/api/tasks", json={"title": "Task"})
+    response = client.put("/api/tasks/1", json={"status": "blocked"})
+    assert response.status_code == 400
+
+
+def test_ui_complete_edit_and_delete(client):
+    client.post("/api/tasks", json={"title": "Task"})
+    response = client.post("/tasks/1/edit", data={"title": "Task", "status": "completed"})
+    assert response.status_code == 302
+    assert client.get("/api/tasks/1").json["status"] == "completed"
+    response = client.post("/tasks/1/delete")
+    assert response.status_code == 302
+    assert client.get("/api/tasks/1").status_code == 404
