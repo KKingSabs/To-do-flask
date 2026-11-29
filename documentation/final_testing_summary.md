@@ -7,4 +7,5 @@ Black-box design covers equivalence partitioning, boundary value analysis, decis
 - **Selenium:** 3 JavaScript cases passed (add, reject blank title, update status); screenshots and log saved.
 - **Postman:** 6 requests and 12 assertions passed, including invalid status; JSON execution report saved.
 - **JMeter:** The final audit runs completed with zero errors: 5 users averaged 12.00 ms at 12.73 requests/second; 20 users averaged 14.10 ms at 43.57 requests/second.
-- **Quality assessment:** Core API, UI, browser, API automation, and the two local performance profiles passed their recorded checks. The instructor rubric PDF was not supplied, so rubric-specific reconciliation remains open.
+- **Quality assessment:** Core API, UI, browser, API automation, and the two local performance profiles passed their recorded checks. The original assignment PDF was reviewed against all eight tasks. Task 7 remains open until the group provides its owned GitHub repository and verifiable contribution/PR evidence. Group members supplied: Saboor Khan (24P-3006) and Aun Anis (24P-3017).
+
