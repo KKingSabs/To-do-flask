@@ -1,152 +1,131 @@
-# To-Do List Application (Flask + SQLite)
+# Software Quality Engineering Assignment 3
 
-This assignment extends the open-source project [YugG03/todo-flask-app](https://github.com/YugG03/todo-flask-app). Original authorship and project structure are attributed to the upstream repository; assignment testing and changes are documented here. This repository has not been pushed to the upstream author's GitHub.
+This repository contains the group submission for Software Quality Engineering Assignment 3. The subject under test is a Flask and SQLite to-do application. The work applies black-box and white-box test design, browser automation, API testing, and load testing, then records the test evidence and findings in the `documentation/` folder.
 
-Lightweight To-Do web application built with Python and Flask. It demonstrates simple CRUD APIs backed by SQLite (no ORM), server-rendered templates, basic logging/error handling, and automated tests using pytest.
+The application is based on the open-source [YugG03/todo-flask-app](https://github.com/YugG03/todo-flask-app). Its original authorship is acknowledged; this repository is the group's assignment work. The group's GitHub repository is [KKingSabs/To-do-flask](https://github.com/KKingSabs/To-do-flask).
 
-## Key features
-- RESTful JSON API for tasks (create, read, update, delete)
-- Server-rendered UI using Jinja2 templates (`templates/tasks.html`, `templates/add_task.html`)
-- Simple raw-SQL data layer in `db.py` with a reusable `init_db` function
-- Tests that exercise the API using `pytest`
+## Group members and work split
 
-## Tech stack
-- Python 3.10+
-- Flask
-- SQLite (file database)
-- pytest (tests)
+| Member | Registration | Main responsibility | Assignment evidence |
+|---|---|---|---|
+| **Saboor Khan** | 24P-3006 | Black-box and white-box test design and analysis. | `documentation/black_box_testing.md` covers scenarios, test cases, and the required black-box techniques. `documentation/white_box_testing.md` explains the selected function, control-flow graph, cyclomatic complexity, independent paths, and path tests. |
+| **Aun Anis** | 24P-3017 | Automated and tool-assisted testing: Selenium, Postman/Newman, and JMeter. | `selenium/` and `screenshots/` contain browser automation evidence; `postman/` and `documentation/postman_execution.json` contain API collection and run evidence; `jmeter/` and `documentation/performance_report.md` contain the load-test plan, results, and comparison. |
 
-## Repository layout
+The execution, defect, and final summary documents consolidate the results from these activities. Commit history should be used as the record of Git contributions; this table describes the agreed assignment responsibilities.
 
+## What the application does
+
+The application provides a small task manager with a server-rendered web interface and JSON API. Users can create, list, view, edit, complete, and delete tasks. Task records are stored in SQLite using a direct SQL data-access layer.
+
+The API is rooted at `/api/tasks`:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/tasks` | List tasks |
+| `POST` | `/api/tasks` | Create a task |
+| `GET` | `/api/tasks/<id>` | Retrieve one task |
+| `PUT` | `/api/tasks/<id>` | Update a task |
+| `DELETE` | `/api/tasks/<id>` | Delete a task |
+
+The web interface includes `/tasks`, `/add-task`, and task editing routes. Task titles are validated, and status values are restricted to `pending` and `completed`.
+
+## Assignment work and evidence
+
+- **Black-box testing:** equivalence partitioning, boundary-value analysis, decision tables, state-transition testing, and use-case testing are documented in `documentation/black_box_testing.md`.
+- **White-box testing:** `documentation/white_box_testing.md` documents the selected handler, its control-flow graph, cyclomatic complexity, independent paths, and tests for those paths.
+- **Execution and defects:** `documentation/test_execution_report.md` records expected and actual outcomes; `documentation/defect_report.md` records reported defects and their disposition.
+- **Selenium:** JavaScript WebDriver tests exercise browser navigation and task interactions, including a negative validation case. Logs and screenshots are saved under `selenium/` and `screenshots/`.
+- **Postman/Newman:** `postman/collection.json` is the importable API collection. `postman/` includes the Newman package setup, and `documentation/postman_execution.json` records execution evidence.
+- **JMeter:** `jmeter/performance_test.jmx` is the load-test plan. Results for the 5-user and 20-user profiles are stored in `jmeter/results/`; the analysis and comparison are in `documentation/performance_report.md`.
+- **Final report:** `documentation/assignment_report.pdf` is the submission report; `documentation/assignment_report.html` is its source. `documentation/final_testing_summary.md` provides the concise test summary.
+- **Checklist:** `FINAL_SUBMISSION_CHECKLIST.md` maps assignment requirements to their evidence and notes any remaining submission actions.
+
+## Project structure
+
+```text
+SQE_Assignment_3/
+├── app.py                              # Flask routes, JSON API, and web handlers
+├── db.py                               # SQLite connection and task CRUD helpers
+├── schema.sql                          # Tasks table schema and status constraint
+├── requirements.txt                    # Python dependencies
+├── README.md                           # Project, assignment, and contribution guide
+├── FINAL_SUBMISSION_CHECKLIST.md       # Requirement-to-evidence checklist
+├── templates/
+│   ├── tasks.html                      # Task list and actions
+│   ├── add_task.html                   # Add-task form
+│   └── edit_task.html                  # Edit-task form
+├── tests/
+│   ├── test_task.py                    # API and application tests
+│   └── test_black_box_cases.py         # Black-box case checks
+├── documentation/
+│   ├── black_box_testing.md            # Black-box scenarios and test design
+│   ├── white_box_testing.md            # CFG, complexity, paths, and tests
+│   ├── test_execution_report.md        # Test execution outcomes
+│   ├── defect_report.md                # Defect records and disposition
+│   ├── performance_report.md           # JMeter results and comparison
+│   ├── postman_execution.json          # API collection execution evidence
+│   ├── final_testing_summary.md        # Concise final testing summary
+│   ├── assignment_report.html          # Source for the final report
+│   └── assignment_report.pdf           # Final submission report
+├── selenium/
+│   ├── package.json                    # Selenium test scripts and dependencies
+│   ├── package-lock.json               # Locked Node dependencies
+│   ├── execution.log                   # Recorded browser-test run
+│   └── tests/tasks.test.js             # Browser automation tests
+├── postman/
+│   ├── collection.json                # Importable API test collection
+│   ├── package.json                    # Newman scripts and dependencies
+│   └── package-lock.json               # Locked Newman dependencies
+├── jmeter/
+│   ├── performance_test.jmx            # Configurable load-test plan
+│   └── results/
+│       ├── 5-users/                    # 5-user raw results and generated reports
+│       └── 20-users/                   # 20-user raw results and generated reports
+└── screenshots/
+    ├── selenium-add-task.png           # Successful task creation evidence
+    ├── selenium-update-status.png      # Status update evidence
+    └── selenium-empty-title.png        # Empty-title validation evidence
 ```
-To-Do-App/
-├── app.py                # Flask application (routes, APIs, templates)
-├── db.py                 # SQLite helper functions and CRUD operations
-├── schema.sql            # Database schema
-├── requirements.txt      # Python dependencies
-├── templates/            # HTML templates
-│   ├── tasks.html        # Task listing page
-│   └── add_task.html     # Add new task page
-├── tests/                # Pytest test cases
-│   └── test_task.py      # CRUD API tests
-└── README.md             # This file
-```
 
-## Quick start
+## Technology
 
-1. Create and activate a virtual environment (recommended):
+- Python 3.10 or newer
+- Flask and SQLite
+- pytest
+- Selenium WebDriver with JavaScript/Node.js
+- Postman or Newman
+- Apache JMeter 5.6.3 for the recorded performance runs
 
-```bash
+## Run the application
+
+From the repository root, create and activate a virtual environment, install dependencies, and start Flask:
+
+```powershell
 python -m venv .venv
-# Windows PowerShell
-.\\.venv\\Scripts\\Activate.ps1
-# or Command Prompt
-.\\.venv\\Scripts\\activate.bat
-```
-
-2. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Initialize the database and run the app:
-
-```bash
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Running `app.py` directly will call `init_db()` and start the Flask development server.
+Open `http://127.0.0.1:5000` in a browser. Starting `app.py` initializes the SQLite database. The default database file is `tasks.db`; tests use an isolated temporary database.
 
-Open http://127.0.0.1:5000 to view the app UI.
+## Run the tests
 
-## Configuration
-
-The app uses a simple file-based SQLite database. By default the database filename is `tasks.db`. You can override the database file used at runtime by setting `app.config['DB_NAME']` before starting the app (the test suite uses a temporary file).
-
-## API Reference
-
-All API endpoints are under `/api/tasks` and use JSON request/response bodies.
-
-- Create task
-
-	- URL: `POST /api/tasks`
-	- Body (JSON):
-
-		```json
-		{
-			"title": "Buy groceries",
-			"description": "Milk, eggs",
-			"due_date": "2025-12-31",
-			"status": "pending"
-		}
-		```
-
-	- Success: `201 Created` with `{"message": "Task created"}`
-
-- List tasks
-
-	- URL: `GET /api/tasks`
-	- Success: `200 OK` with JSON array of tasks
-
-- Get single task
-
-	- URL: `GET /api/tasks/<id>`
-	- Success: `200 OK` with task object, or `404` if not found
-
-- Update task
-
-	- URL: `PUT /api/tasks/<id>`
-	- Body: partial or full task object (fields default to existing values)
-	- Success: `200 OK` with `{"message": "Task updated"}`
-
-- Delete task
-
-	- URL: `DELETE /api/tasks/<id>`
-	- Success: `200 OK` with `{"message": "Task deleted"}`
-
-Example curl to create a task:
-
-```bash
-curl -s -X POST http://127.0.0.1:5000/api/tasks \\
-	-H "Content-Type: application/json" \\
-	-d '{"title":"Test","description":"desc","due_date":"2025-12-31","status":"pending"}'
-```
-
-## Templates / Web UI
-
-- `/tasks` — server-rendered listing page using `templates/tasks.html` (shows count, status badges, and actions).
-- `/add-task` — simple form to add tasks (`templates/add_task.html`).
-
-The UI supports adding, editing, completing, and deleting tasks. Task titles are trimmed and must contain 1–100 characters. Status must be `pending` or `completed`.
-
-## Assignment artifacts
-
-- `documentation/` contains black-box, white-box, execution, defect, and performance reports.
-- `selenium/` contains JavaScript Selenium WebDriver tests.
-- `postman/collection.json` is an importable API collection.
-- `jmeter/performance_test.jmx` tests the local GET API with configurable virtual users.
-- `FINAL_SUBMISSION_CHECKLIST.md` tracks remaining evidence and submission steps.
-
-## Run assignment checks
-
-PowerShell, from the project directory:
+Run the Python suite from the repository root:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
 python -m pytest -q
 ```
 
-Start the local server with `python app.py`, then in another terminal:
+For the Selenium suite, keep the Flask server running in one terminal and run these commands in another:
 
 ```powershell
 cd selenium
 npm ci
 npm test
-cd ..
 ```
 
-Import `postman/collection.json` in Postman, or run the reproducible Newman suite:
+For the Postman collection via Newman:
 
 ```powershell
 cd postman
@@ -154,56 +133,12 @@ npm ci
 npm test
 ```
 
-With JMeter installed, create the output parent directories and run both profiles as shown in `documentation/performance_report.md`. JMeter 5.6.3 was used for this submission; the JTL and HTML reports are included under `jmeter/results/`.
+The JMeter plan and recorded profile settings are described in `documentation/performance_report.md`. JMeter must be installed separately to rerun the load tests.
 
-## GitHub collaboration
+## Git and collaboration
 
-The assignment changes are kept on a local feature branch with commits. Push only to a new repository owned by the group; do not push to the upstream author's repository. Create a pull request from the feature branch after the group creates its repository and configures authentication. The upstream project remains credited above.
+The assignment work is maintained on the `feature/sqa-assignment-3` branch. The intended destination is the group repository linked above. Preserve the upstream project attribution in this README. Push assignment work only to the group's repository, then open a pull request for review. Do not push assignment commits to the original `YugG03/todo-flask-app` repository.
 
 ## Database schema
 
-See `schema.sql` for the table definition (simple `tasks` table):
-
-```
-CREATE TABLE IF NOT EXISTS tasks (
-		id INTEGER PRIMARY KEY AUTOINCREMENT,
-		title TEXT NOT NULL,
-		description TEXT,
-		due_date TEXT,
-		status TEXT NOT NULL CHECK(status IN ('pending', 'completed'))
-);
-```
-
-The `db.py` module exposes helper functions:
-
-- `get_connection(db_name)` — returns a `sqlite3.Connection` with `row_factory` set.
-- `init_db(db_name)` — executes `schema.sql` to create the table.
-- `create_task(...)`, `get_all_tasks(db_name)`, `get_task_by_id(id, db_name)`, `update_task(...)`, `delete_task(id, db_name)`
-
-## Tests
-
-The test suite uses `pytest` and creates a temporary SQLite file for isolation. To run tests:
-
-```bash
-pytest -q
-```
-
-The tests live in the `tests/` folder and exercise the JSON API endpoints (`tests/test_task.py`).
-
-## Logging & error handling
-
-The application uses the standard `logging` module (`app.py`) to emit informational and error logs. API routes return `500` responses with a JSON error message on unexpected exceptions, and appropriate `4xx` responses for client errors.
-
-## Development notes
-
-- To change the DB file used by the app, set `app.config['DB_NAME']` before calling `init_db()` or running the server.
-- Tests already configure `app.config['TESTING'] = True` and use a temporary DB file.
-
-## Files to inspect
-
-- `app.py` — Flask routes and template integration
-- `db.py` — database helpers and CRUD functions
-- `schema.sql` — DB schema
-- `templates/tasks.html`, `templates/add_task.html` — UI
-- `tests/test_task.py` — example API tests
-"# TO-DO_Task_System" 
+The `tasks` table is defined in `schema.sql`. It stores an auto-incrementing ID, required title, optional description and due date, and a status restricted to `pending` or `completed`. `db.py` provides database initialization and create/read/update/delete helpers.
