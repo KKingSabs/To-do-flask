@@ -137,7 +137,7 @@ The JMeter plan and recorded profile settings are described in `documentation/pe
 
 ## Git and collaboration
 
-The assignment work is maintained on the `feature/sqa-assignment-3` branch. The intended destination is the group repository linked above. Preserve the upstream project attribution in this README. Push assignment work only to the group's repository, then open a pull request for review. Do not push assignment commits to the original `YugG03/todo-flask-app` repository.
+The assignment branch, `feature/sqa-assignment-3`, has been published to the [group repository](https://github.com/KKingSabs/To-do-flask), and a pull request has been opened there for review. Preserve the upstream project attribution in this README. Assignment changes belong in the group's repository; do not push assignment commits to the original `YugG03/todo-flask-app` repository. The pull request is available from the repository's [Pull requests page](https://github.com/KKingSabs/To-do-flask/pulls).
 
 ## Database schema
 
